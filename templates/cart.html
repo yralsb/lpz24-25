@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека - Корзина</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Дополнительные стили для таймера */
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            background: #fff;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .cart-item-info {
+            flex: 2;
+        }
+
+        .cart-item-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-author {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .cart-item-actions {
+            text-align: right;
+            min-width: 200px;
+        }
+
+        .quantity {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+        }
+
+        .timer {
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 8px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .timer.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .timer.expired {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .timer.normal {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .cart-actions {
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        .expired-message {
+            color: #721c24;
+            background: #f8d7da;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Библиотека</div>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="cart.html">Корзина</a></li>
+                        <li><a href="profile.html">Личный кабинет</a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <span class="username">Белоусова Ирина</span>
+                    <span class="user-role">Пользователь</span>
+                    <a href="index.html" class="btn btn-primary btn-logout">Выйти</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <main class="content">
+                <h2 class="section-title">Корзина</h2>
+                <div class="cart-items" id="cartItems">
+                    <!-- Книги будут добавляться динамически через JavaScript -->
+                </div>
+                <div class="cart-actions">
+                    <a href="profile.html" class="btn btn-success" id="checkoutBtn">Оформить абонемент</a>
+                </div>
+                <div id="globalMessage"></div>
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Библиотека</h4>
+                    <p>Электронная библиотечная система</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>📞 +7 (495) 123-45-67</p>
+                    <p>✉️ info@library.ru</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>2025 Библиотека</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Данные книг в корзине с временем истечения (в миллисекундах)
+        let cartItems = [
+            {
+                id: 1,
+                title: "Код. Тайный язык информатики",
+                author: "Чарльз Петцольд",
+                quantity: 1,
+                // Время истечения: через 10 минут от текущего момента
+                expiryTime: new Date().getTime() + 10 * 60 * 1000
+            },
+            {
+                id: 2,
+                title: "Думай медленно... решай быстро",
+                author: "Дэниел Канеман",
+                quantity: 1,
+                expiryTime: new Date().getTime() + 15 * 60 * 1000 // 15 минут
+            },
+            {
+                id: 3,
+                title: "Джейн Эйр",
+                author: "Шарлотта Бронте",
+                quantity: 1,
+                expiryTime: new Date().getTime() + 20 * 60 * 1000 // 20 минут
+            }
+        ];
+
+        // Функция форматирования времени
+        function formatTime(milliseconds) {
+            if (milliseconds <= 0) {
+                return "00:00:00";
+            }
+            
+            const totalSeconds = Math.floor(milliseconds / 1000);
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            
+            return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Функция обновления таймера для всех книг
+        function updateTimers() {
+            const now = new Date().getTime();
+            let allExpired = true;
+            
+            cartItems.forEach((item, index) => {
+                const timeLeft = item.expiryTime - now;
+                const timerElement = document.getElementById(`timer-${item.id}`);
+                const itemElement = document.getElementById(`cart-item-${item.id}`);
+                
+                if (timerElement) {
+                    if (timeLeft <= 0) {
+                        // Таймер истёк
+                        timerElement.textContent = "⏰ Время истекло!";
+                        timerElement.className = "timer expired";
+                        
+                        // Добавляем сообщение об истечении времени для этой книги
+                        if (itemElement && !itemElement.querySelector('.expired-message')) {
+                            const expiredMsg = document.createElement('div');
+                            expiredMsg.className = 'expired-message';
+                            expiredMsg.textContent = '⚠️ Время бронирования истекло. Книга удалена из корзины.';
+                            itemElement.appendChild(expiredMsg);
+                        }
+                        
+                        // Удаляем книгу через 3 секунды после истечения времени
+                        if (!item.removed) {
+                            item.removed = true;
+                            setTimeout(() => {
+                                removeCartItem(item.id);
+                            }, 3000);
+                        }
+                    } else {
+                        allExpired = false;
+                        timerElement.textContent = `⏱️ Осталось: ${formatTime(timeLeft)}`;
+                        
+                        // Меняем цвет в зависимости от оставшегося времени
+                        if (timeLeft < 60 * 1000) { // меньше минуты
+                            timerElement.className = "timer warning";
+                        } else {
+                            timerElement.className = "timer normal";
+                        }
+                    }
+                }
+            });
+            
+            // Проверяем, все ли книги удалены
+            if (cartItems.length === 0) {
+                const cartContainer = document.getElementById('cartItems');
+                const globalMessage = document.getElementById('globalMessage');
+                if (cartContainer && cartContainer.children.length === 0) {
+                    cartContainer.innerHTML = '<div class="expired-message" style="text-align: center;">🛒 Корзина пуста. Все книги были удалены по истечении времени бронирования.</div>';
+                }
+                const checkoutBtn = document.getElementById('checkoutBtn');
+                if (checkoutBtn) {
+                    checkoutBtn.style.display = 'none';
+                }
+            }
+        }
+
+        // Функция удаления книги из корзины
+        function removeCartItem(itemId) {
+            const index = cartItems.findIndex(item => item.id === itemId);
+            if (index !== -1) {
+                cartItems.splice(index, 1);
+                const itemElement = document.getElementById(`cart-item-${itemId}`);
+                if (itemElement) {
+                    itemElement.remove();
+                }
+                
+                // Показываем сообщение об удалении
+                const globalMessage = document.getElementById('globalMessage');
+                if (globalMessage) {
+                    globalMessage.innerHTML = '<div class="expired-message" style="margin-top: 10px;">🗑️ Книга удалена из корзины по истечении времени бронирования.</div>';
+                    setTimeout(() => {
+                        if (globalMessage.innerHTML.includes('удалена')) {
+                            globalMessage.innerHTML = '';
+                        }
+                    }, 3000);
+                }
+                
+                // Если корзина пуста, показываем сообщение
+                if (cartItems.length === 0) {
+                    const cartContainer = document.getElementById('cartItems');
+                    if (cartContainer) {
+                        cartContainer.innerHTML = '<div class="expired-message" style="text-align: center;">🛒 Корзина пуста</div>';
+                    }
+                    const checkoutBtn = document.getElementById('checkoutBtn');
+                    if (checkoutBtn) {
+                        checkoutBtn.style.display = 'none';
+                    }
+                }
+            }
+        }
+
+        // Функция рендеринга корзины
+        function renderCart() {
+            const cartContainer = document.getElementById('cartItems');
+            if (!cartContainer) return;
+            
+            if (cartItems.length === 0) {
+                cartContainer.innerHTML = '<div class="expired-message" style="text-align: center;">🛒 Корзина пуста</div>';
+                const checkoutBtn = document.getElementById('checkoutBtn');
+                if (checkoutBtn) {
+                    checkoutBtn.style.display = 'none';
+                }
+                return;
+            }
+            
+            cartContainer.innerHTML = '';
+            
+            cartItems.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.id = `cart-item-${item.id}`;
+                
+                itemDiv.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.title}</div>
+                        <div class="cart-item-author">${item.author}</div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <span class="quantity">Количество: ${item.quantity}</span>
+                        <div class="timer" id="timer-${item.id}">⏱️ Рассчёт...</div>
+                        <button class="btn-danger" onclick="removeCartItem(${item.id})">Удалить</button>
+                    </div>
+                `;
+                
+                cartContainer.appendChild(itemDiv);
+            });
+            
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            if (checkoutBtn) {
+                checkoutBtn.style.display = 'inline-block';
+            }
+        }
+
+        // Обработчик оформления абонемента
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCart();
+            
+            // Проверяем, есть ли активные книги
+            const activeBooks = cartItems.filter(item => item.expiryTime > new Date().getTime());
+            
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', (e) => {
+                    const now = new Date().getTime();
+                    const expiredBooks = cartItems.filter(item => item.expiryTime <= now);
+                    
+                    if (expiredBooks.length > 0) {
+                        e.preventDefault();
+                        alert('⚠️ Некоторые книги в корзине больше не доступны. Пожалуйста, обновите страницу.');
+                        return;
+                    }
+                    
+                    if (cartItems.length === 0) {
+                        e.preventDefault();
+                        alert('🛒 Корзина пуста. Добавьте книги перед оформлением.');
+                        return;
+                    }
+                    
+                    alert('✅ Абонемент успешно оформлен! Спасибо за покупку.');
+                });
+            }
+            
+            // Запускаем таймер и обновляем каждую секунду
+            updateTimers();
+            setInterval(updateTimers, 1000);
+        });
+        
+        // Делаем функцию удаления глобальной для onclick
+        window.removeCartItem = removeCartItem;
+    </script>
+</body>
+</html>

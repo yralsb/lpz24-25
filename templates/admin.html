@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека - Админ-панель</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Библиотека</div>
+                <nav>
+                    <ul class="nav-menu">
+                        <!-- <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="cart.html">Корзина</a></li>
+                        <li><a href="profile.html">Личный кабинет</a></li> -->
+                        <li><a href="admin.html">Админ-панель</a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <span class="username">Администратор</span>
+                    <span class="user-role admin">Администратор</span>
+                    <a href="index.html" class="btn btn-primary btn-logout">Выйти</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <h2 class="section-title">Админ-панель</h2>
+            <div class="admin-panel">
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <h3>Всего книг</h3>
+                        <div class="stat-value">156</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Всего пользователей</h3>
+                        <div class="stat-value">42</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Активных абонементов</h3>
+                        <div class="stat-value">35</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Книг на руках</h3>
+                        <div class="stat-value">87</div>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <a href="admin.html" class="tab active">Управление книгами</a>
+                    <a href="admin-users.html" class="tab">Управление пользователями</a>
+                    <a href="admin-reports.html" class="tab">Отчеты</a>
+                </div>
+                
+                <div class="tab-content active">
+                    <h3>Управление книгами</h3>
+                    <button class="btn btn-primary">Добавить книгу</button>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Автор</th>
+                                <th>Категория</th>
+                                <th>Доступно</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Мастер и Маргарита</td>
+                                <td>Михаил Булгаков</td>
+                                <td>Художественная литература</td>
+                                <td>5/5</td>
+                                <td>
+                                    <button class="btn btn-primary">Редактировать</button>
+                                    <button class="btn btn-danger">Удалить</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>1984</td>
+                                <td>Джордж Оруэлл</td>
+                                <td>Художественная литература</td>
+                                <td>3/3</td>
+                                <td>
+                                    <button class="btn btn-primary">Редактировать</button>
+                                    <button class="btn btn-danger">Удалить</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Краткая история времени</td>
+                                <td>Стивен Хокинг</td>
+                                <td>Научная литература</td>
+                                <td>2/2</td>
+                                <td>
+                                    <button class="btn btn-primary">Редактировать</button>
+                                    <button class="btn btn-danger">Удалить</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

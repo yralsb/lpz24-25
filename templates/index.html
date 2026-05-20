@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Вход - Библиотека{% endblock %}
+
+{% block content %}
+<div class="login-form" style="max-width: 400px; margin: 50px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; margin-bottom: 25px;">🔐 Вход в систему</h2>
+    
+    <!-- Сообщение об ошибке -->
+    {% if error %}
+    <div style="background: #f8d7da; color: #721c24; padding: 12px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+        {{ error }}
+    </div>
+    {% endif %}
+    
+    <!-- Сообщение об успехе (например, после регистрации) -->
+    {% if message %}
+    <div style="background: #d4edda; color: #155724; padding: 12px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+        {{ message }}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Имя пользователя:</label>
+            <input type="text" name="username" required 
+                   style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Пароль:</label>
+            <div style="position: relative;">
+                <input type="password" name="password" required 
+                       style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+                <span id="togglePassword" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer;">👁️</span>
+            </div>
+        </div>
+
+        <button type="submit" style="width: 100%; padding: 14px; background: #667eea; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;">
+            Войти
+        </button>
+
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="{{ url_for('forgot_password') }}" style="color: #999;">Забыли пароль?</a>
+        </p>
+        
+        <p style="text-align: center; margin-top: 10px;">
+            Нет аккаунта? <a href="{{ url_for('register') }}" style="color: #667eea;">Зарегистрироваться</a>
+        </p>
+    </form>
+</div>
+
+<script>
+    // Переключатель видимости пароля
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.querySelector('input[name="password"]');
+    
+    if (togglePassword && passwordInput) {
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            togglePassword.textContent = type === 'password' ? '👁️' : '🙈';
+        });
+    }
+</script>
+{% endblock %}

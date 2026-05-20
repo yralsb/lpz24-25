@@ -1,0 +1,608 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог - Библиотека{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Дополнительные стили для аккордеона */
+    .accordion {
+        margin-top: 20px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .accordion-item {
+        border-bottom: 1px solid #e0e0e0;
+        background: #fff;
+    }
+
+    .accordion-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background 0.3s ease;
+    }
+
+    .accordion-header:hover {
+        background: #f5f5f5;
+    }
+
+    .accordion-icon {
+        font-size: 18px;
+        transition: transform 0.3s ease;
+        font-weight: bold;
+    }
+
+    .accordion-item.active .accordion-icon {
+        transform: rotate(45deg);
+    }
+
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        background: #fafafa;
+    }
+
+    .accordion-item.active .accordion-content {
+        max-height: 300px;
+    }
+
+    .genre-list,
+    .rating-filters,
+    .price-filters,
+    .year-filters {
+        padding: 15px;
+    }
+
+    .genre-list {
+        list-style: none;
+        margin: 0;
+    }
+
+    .genre-list li {
+        margin-bottom: 10px;
+    }
+
+    .genre-list a {
+        color: #333;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .genre-list a:hover {
+        color: #2e7d32;
+    }
+
+    .rating-filters label,
+    .price-filters label,
+    .year-filters label {
+        display: block;
+        margin-bottom: 8px;
+        cursor: pointer;
+    }
+
+    .rating-filters input,
+    .price-filters input,
+    .year-filters input {
+        margin-right: 8px;
+    }
+
+    /* Кнопки фильтров */
+    .filter-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .filter-btn {
+        padding: 8px 16px;
+        border: 1px solid #d7ccc8;
+        border-radius: 6px;
+        background: #fffaf0;
+        color: #5d4037;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 14px;
+    }
+
+    .filter-btn:hover {
+        background: #8d6e63;
+        color: #fff8e1;
+    }
+
+    .filter-btn.active {
+        background: #8d6e63;
+        color: #fff8e1;
+        border-color: #6d4c41;
+    }
+
+    /* Модальное окно */
+    #zatemnenie {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.7);
+        z-index: 1001;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #zatemnenie.active {
+        display: flex;
+    }
+
+    #okno {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        min-width: 300px;
+        position: relative;
+    }
+
+    .close {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        text-decoration: none;
+        font-size: 20px;
+        color: #ff0000;
+    }
+
+    .close:hover {
+        color: #6f0000;
+    }
+
+    /* Кнопка "Добавить ещё" */
+    .load-more-btn {
+        text-align: center;
+        margin: 20px 0 40px;
+    }
+
+    .load-more-btn .btn-secondary {
+        background: #4f4f4f;
+        color: white;
+        padding: 10px 24px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+    }
+
+    .load-more-btn .btn-secondary:hover {
+        background: #2e7d32;
+        transform: translateY(-2px);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <aside class="sidebar">
+        <h3 class="sidebar-title">Категории</h3>
+        <ul class="category-list">
+            <li class="category-item">
+                <a href="{{ url_for('catalog') }}" class="category-link">Все книги</a>
+            </li>
+            <li class="category-item">
+                <a href="#fiction" class="category-link">Художественная литература</a>
+            </li>
+            <li class="category-item">
+                <a href="#science" class="category-link">Научная литература</a>
+            </li>
+            <li class="category-item">
+                <a href="#history" class="category-link">История</a>
+            </li>
+            <li class="category-item">
+                <a href="#fantastic" class="category-link">Фантастика</a>
+            </li>
+            <li class="category-item">
+                <a href="#technology" class="category-link">Технология</a>
+            </li>
+            <li class="category-item">
+                <a href="#psychology" class="category-link">Психология</a>
+            </li>
+        </ul>
+        
+        <div class="search-box">
+            <input type="text" class="search-input-pol" placeholder="Поиск книг...">
+        </div>
+
+        <!-- АККОРДЕОН -->
+        <div class="accordion">
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span>📚 Жанры</span>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <ul class="genre-list">
+                        <li><a href="#">Роман</a></li>
+                        <li><a href="#">Детектив</a></li>
+                        <li><a href="#">Поэзия</a></li>
+                        <li><a href="#">Драма</a></li>
+                        <li><a href="#">Комедия</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span>⭐ Рейтинг</span>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="rating-filters">
+                        <label><input type="radio" name="rating"> ★★★★★ (5.0)</label>
+                        <label><input type="radio" name="rating"> ★★★★☆ (4.0+)</label>
+                        <label><input type="radio" name="rating"> ★★★☆☆ (3.0+)</label>
+                        <label><input type="radio" name="rating"> ★★☆☆☆ (2.0+)</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span>💰 Цена</span>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="price-filters">
+                        <label><input type="radio" name="price"> до 500 ₽</label>
+                        <label><input type="radio" name="price"> 500 - 1000 ₽</label>
+                        <label><input type="radio" name="price"> 1000 - 2000 ₽</label>
+                        <label><input type="radio" name="price"> от 2000 ₽</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span>📅 Год издания</span>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="year-filters">
+                        <label><input type="checkbox"> 2020-2025</label>
+                        <label><input type="checkbox"> 2010-2019</label>
+                        <label><input type="checkbox"> 2000-2009</label>
+                        <label><input type="checkbox"> до 2000</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="content">
+        <h2 class="section-title">Каталог книг:</h2>
+        
+        <!-- Кнопки фильтров -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-category="all">📚 Все книги</button>
+            <button class="filter-btn" data-category="fiction">📖 Художественная литература</button>
+            <button class="filter-btn" data-category="science">🔬 Научная литература</button>
+            <button class="filter-btn" data-category="history">🏛️ История</button>
+            <button class="filter-btn" data-category="fantastic">🚀 Фантастика</button>
+            <button class="filter-btn" data-category="technology">💻 Технология</button>
+            <button class="filter-btn" data-category="psychology">🧠 Психология</button>
+        </div>
+
+        <h3 id="fiction" class="section-title">Художественная литература</h3>
+        <div class="book-list">
+            <article class="book-card">
+                <h3 class="book-title">Портрет Дориана Грея</h3>
+                <p class="book-author">Оскар Уайльд</p>
+                <div class="book-availability">Доступно: 5 из 5</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+            
+            <article class="book-card">
+                <h3 class="book-title">По ком звонит колокол</h3>
+                <p class="book-author">Эрнест Хемингуэй</p>
+                <div class="book-availability">Доступно: 3 из 3</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+            
+            <article class="book-card">
+                <h3 class="book-title">Джейн Эйр</h3>
+                <p class="book-author">Шарлотта Бронте</p>
+                <div class="book-availability">Доступно: 2 из 2</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+        </div>    
+
+        <h3 id="science" class="section-title">Научная литература</h3>
+        <div class="book-list">
+            <article class="book-card">
+                <h3 class="book-title">Краткая история времени</h3>
+                <p class="book-author">Стивен Хокинг</p>
+                <div class="book-availability">Доступно: 4 из 4</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+            
+            <article class="book-card">
+                <h3 class="book-title">Эгоистичный ген</h3>
+                <p class="book-author">Ричард Докинз</p>
+                <div class="book-availability">Доступно: 1 из 2</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+            
+            <article class="book-card">
+                <h3 class="book-title">Sapiens. Краткая история человечества</h3>
+                <p class="book-author">Юваль Ной Харари</p>
+                <div class="book-availability">Доступно: 6 из 6</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+        </div> 
+
+        <h3 id="history" class="section-title">История</h3>
+        <div class="book-list">
+            <article class="book-card">
+                <h3 class="book-title">Ружья, микробы и сталь</h3>
+                <p class="book-author">Джаред Даймонд</p>
+                <div class="book-availability">Доступно: 5 из 5</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+            
+            <article class="book-card">
+                <h3 class="book-title">История Западной философии</h3>
+                <p class="book-author">Бертран Рассел</p>
+                <div class="book-availability">Доступно: 3 из 3</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+            
+            <article class="book-card">
+                <h3 class="book-title">Падение Константинополя, 1453</h3>
+                <p class="book-author">Стивен Рансимен</p>
+                <div class="book-availability">Доступно: 2 из 2</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+        </div> 
+
+        <h3 id="fantastic" class="section-title">Фантастика</h3>
+        <div class="book-list">
+            <article class="book-card">
+                <h3 class="book-title">Дюна</h3>
+                <p class="book-author">Фрэнк Герберт</p>
+                <div class="book-availability">Доступно: 5 из 5</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+            
+            <article class="book-card">
+                <h3 class="book-title">Автостопом по Галактике</h3>
+                <p class="book-author">Дуглас Адамс</p>
+                <div class="book-availability">Доступно: 3 из 3</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+            
+            <article class="book-card">
+                <h3 class="book-title">Основание</h3>
+                <p class="book-author">Айзек Азимов</p>
+                <div class="book-availability">Доступно: 2 из 2</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+        </div>
+
+        <h3 id="technology" class="section-title">Технология</h3>
+        <div class="book-list">
+            <article class="book-card">
+                <h3 class="book-title">Код. Тайный язык информатики</h3>
+                <p class="book-author">Чарльз Петцольд</p>
+                <div class="book-availability">Доступно: 5 из 5</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+            
+            <article class="book-card">
+                <h3 class="book-title">Илон Маск: Tesla, SpaceX и дорога в будущее</h3>
+                <p class="book-author">Эшли Вэнс</p>
+                <div class="book-availability">Доступно: 3 из 3</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+            
+            <article class="book-card">
+                <h3 class="book-title">Искусственный интеллект. Перезагрузка</h3>
+                <p class="book-author">Гэри Маркус</p>
+                <div class="book-availability">Доступно: 2 из 2</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+        </div>
+        
+        <h3 id="psychology" class="section-title">Психология</h3>
+        <div class="book-list">
+            <article class="book-card">
+                <h3 class="book-title">Думай медленно... решай быстро</h3>
+                <p class="book-author">Дэниел Канеман</p>
+                <div class="book-availability">Доступно: 5 из 5</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+            
+            <article class="book-card">
+                <h3 class="book-title">Влияние. Психология убеждения</h3>
+                <p class="book-author">Роберт Чалдини</p>
+                <div class="book-availability">Доступно: 3 из 3</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+            
+            <article class="book-card">
+                <h3 class="book-title">Человек, который принял жену за шляпу</h3>
+                <p class="book-author">Оливер Сакс</p>
+                <div class="book-availability">Доступно: 2 из 2</div>
+                <div class="book-actions">
+                    <a href="#zatemnenie" class="btn btn-primary">Добавить в корзину</a>
+                </div>
+            </article>
+        </div>    
+        
+        <div id="zatemnenie">
+            <div id="okno">
+                <a href="#" class="close">x</a><br>
+                Книга добавлена в корзину
+            </div>
+        </div>
+    </main>
+</div>
+
+<a href="#" class="back-to-top-minimal">↑</a>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // ========== АККОРДЕОН ==========
+    document.addEventListener('DOMContentLoaded', () => {
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const accordionItem = header.parentElement;
+                const isActive = accordionItem.classList.contains('active');
+                
+                const allItems = document.querySelectorAll('.accordion-item');
+                allItems.forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                if (!isActive) {
+                    accordionItem.classList.add('active');
+                }
+            });
+        });
+    });
+
+    // ========== МОДАЛЬНОЕ ОКНО ==========
+    document.addEventListener('DOMContentLoaded', () => {
+        const modal = document.getElementById('zatemnenie');
+        const closeBtn = document.querySelector('.close');
+
+        const closeModal = () => {
+            modal.classList.remove('active');
+        };
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal();
+            });
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        const openButtons = document.querySelectorAll('a[href="#zatemnenie"]');
+        openButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                modal.classList.add('active');
+            });
+        });
+    });
+
+    // ========== ФИЛЬТРАЦИЯ КАТЕГОРИЙ ==========
+    document.addEventListener('DOMContentLoaded', () => {
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const categories = {
+            fiction: document.getElementById('fiction'),
+            science: document.getElementById('science'),
+            history: document.getElementById('history'),
+            fantastic: document.getElementById('fantastic'),
+            technology: document.getElementById('technology'),
+            psychology: document.getElementById('psychology')
+        };
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const category = btn.dataset.category;
+                
+                for (const [key, element] of Object.entries(categories)) {
+                    if (element) {
+                        const bookList = element.nextElementSibling;
+                        if (category === 'all' || key === category) {
+                            element.style.display = 'block';
+                            if (bookList) bookList.style.display = 'grid';
+                        } else {
+                            element.style.display = 'none';
+                            if (bookList) bookList.style.display = 'none';
+                        }
+                    }
+                }
+            });
+        });
+    });
+
+    // ========== СТРЕЛОЧКА "НАВЕРХ" ==========
+    document.addEventListener('DOMContentLoaded', () => {
+        const backToTopBtn = document.querySelector('.back-to-top-minimal');
+        
+        if (backToTopBtn) {
+            backToTopBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

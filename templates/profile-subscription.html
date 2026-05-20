@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека - Абонемент</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Библиотека</div>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="cart.html">Корзина</a></li>
+                        <li><a href="profile.html">Личный кабинет</a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <span class="username">Белоусова Ирина</span>
+                    <span class="user-role">Пользователь</span>
+                    <a href="index.html" class="btn btn-primary btn-logout">Выйти</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="content-container">
+            <!-- Боковая панель личного кабинета -->
+            <aside class="profile-sidebar">
+                <div class="user-avatar">
+                    <div class="avatar-circle">ИБ</div>
+                    <div class="user-name">Белоусова Ирина</div>
+                    <div class="user-email">user@example.com</div>
+                </div>
+                
+                <ul class="profile-menu">
+                    <li class="profile-menu-item">
+                        <a href="profile.html" class="profile-menu-link">
+                            <i class="fas fa-user"></i>
+                            Личная информация
+                        </a>
+                    </li>
+                    <li class="profile-menu-item">
+                        <a href="profile-subscription.html" class="profile-menu-link active">
+                            <i class="fas fa-id-card"></i>
+                            Абонемент
+                        </a>
+                    </li>
+                    <li class="profile-menu-item">
+                        <a href="profile-history.html" class="profile-menu-link">
+                            <i class="fas fa-history"></i>
+                            История выдачи
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Карточка статуса абонемента -->
+                <div class="subscription-status-card">
+                    <div class="status-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <div class="status-title">Абонемент</div>
+                    <div class="status-days">45</div>
+                    <div class="status-label">дней осталось</div>
+                    <span class="subscription-status active">Активен</span>
+                </div>
+                
+                <!-- Прогресс лимита -->
+                <div class="profile-stats">
+                    <h4><i class="fas fa-chart-pie"></i> Использование лимита</h4>
+                    <div class="limit-info">
+                        <span class="limit-current">3 книги</span>
+                        <span class="limit-total">из 5</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <div class="stat-item">
+                            <span class="stat-label">Доступно</span>
+                            <span class="stat-value">2 книги</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Макс. срок</span>
+                            <span class="stat-value">30 дней</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- Основной контент абонемента -->
+            <main class="profile-content">
+                <div class="profile-header">
+                    <h2><i class="fas fa-id-card-alt"></i> Управление абонементом</h2>
+                    <div class="profile-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-sync-alt"></i> Продлить
+                        </button>
+                        <button class="btn btn-admin">
+                            <i class="fas fa-file-invoice"></i> История платежей
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Детали абонемента -->
+                <div class="profile-cards">
+                    <div class="profile-card">
+                        <h3><i class="fas fa-info-circle"></i> Детали абонемента</h3>
+                        <p><strong>Тип:</strong> Стандартный</p>
+                        <p><strong>Дата оформления:</strong> 15.01.2025</p>
+                        <p><strong>Действителен до:</strong> 15.01.2026</p>
+                        <p><strong>Осталось дней:</strong> 45</p>
+                        <p><strong>Лимит книг:</strong> 5 книг одновременно</p>
+                        <p><strong>Срок выдачи:</strong> 30 дней</p>
+                    </div>
+
+                    <div class="profile-card">
+                        <h3><i class="fas fa-chart-bar"></i> Статистика использования</h3>
+                        <p><strong>Книг на руках:</strong> 3 из 5</p>
+                        <p><strong>Всего выдано книг:</strong> 28</p>
+                        <p><strong>Прочитано в этом году:</strong> 15</p>
+                        <p><strong>Среднее время чтения:</strong> 14 дней</p>
+                        <p><strong>Любимый жанр:</strong> Художественная литература</p>
+                        <p><strong>Активность:</strong> Высокая</p>
+                    </div>
+                </div>
+
+                <!-- Опции продления -->
+                <div class="profile-card mt-20">
+                    <h3><i class="fas fa-sync-alt"></i> Опции продления</h3>
+                    <div class="subscription-options">
+                        <div class="subscription-option">
+                            <h4>На 6 месяцев</h4>
+                            <p>Продление абонемента на 6 месяцев. Идеально для активных читателей.</p>
+                            <div style="font-size: 20px; font-weight: bold; color: #5d4037; margin: 15px 0;">1 500 ₽</div>
+                            <button class="btn btn-primary" style="width: 100%;">
+                                Выбрать
+                            </button>
+                        </div>
+                        <div class="subscription-option">
+                            <h4>На 12 месяцев</h4>
+                            <p>Годовое продление со скидкой 20%. Самая выгодная опция.</p>
+                            <div style="font-size: 20px; font-weight: bold; color: #5d4037; margin: 15px 0;">
+                                <span style="text-decoration: line-through; color: #8d6e63;">3 000 ₽</span>
+                                <span> 2 400 ₽</span>
+                            </div>
+                            <button class="btn btn-success" style="width: 100%;">
+                                <i class="fas fa-gift"></i> Выбрать
+                            </button>
+                        </div>
+                        <div class="subscription-option">
+                            <h4>Премиум абонемент</h4>
+                            <p>Повышенный лимит до 10 книг и приоритетная выдача новинок.</p>
+                            <div style="font-size: 20px; font-weight: bold; color: #5d4037; margin: 15px 0;">3 500 ₽</div>
+                            <button class="btn btn-admin" style="width: 100%;">
+                                <i class="fas fa-crown"></i> Апгрейд
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Текущие выдачи -->
+                <div class="profile-card mt-20">
+                    <h3><i class="fas fa-book-open"></i> Текущие выдачи</h3>
+                    <div class="current-borrows">
+                        <div class="borrow-item">
+                            <div class="borrow-info">
+                                <div class="borrow-title">Дюна</div>
+                                <div class="borrow-author">Фрэнк Герберт</div>
+                                <div class="borrow-dates">
+                                    <span>Выдано: 10.12.2025</span>
+                                    <span>Вернуть до: 10.01.2026</span>
+                                </div>
+                            </div>
+                            <div class="borrow-status">
+                                <span class="subscription-status active">На руках</span>
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-sync-alt"></i> Продлить
+                                </button>
+                            </div>
+                        </div>
+                        <div class="borrow-item">
+                            <div class="borrow-info">
+                                <div class="borrow-title">1984</div>
+                                <div class="borrow-author">Джордж Оруэлл</div>
+                                <div class="borrow-dates">
+                                    <span>Выдано: 05.12.2025</span>
+                                    <span>Вернуть до: 05.01.2026</span>
+                                </div>
+                            </div>
+                            <div class="borrow-status">
+                                <span class="subscription-status active">На руках</span>
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-sync-alt"></i> Продлить
+                                </button>
+                            </div>
+                        </div>
+                        <div class="borrow-item">
+                            <div class="borrow-info">
+                                <div class="borrow-title">Портрет Дориана Грея</div>
+                                <div class="borrow-author">Оскар Уайльд</div>
+                                <div class="borrow-dates">
+                                    <span>Выдано: 14.12.2025</span>
+                                    <span>Вернуть до: 14.01.2026</span>
+                                </div>
+                            </div>
+                            <div class="borrow-status">
+                                <span class="subscription-status active">На руках</span>
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-sync-alt"></i> Продлить
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <!-- Минимальная стрелочка -->
+    <a href="#" class="back-to-top-minimal">
+        ↑
+    </a>
+</body>
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Библиотека</h4>
+                <p>Электронная библиотечная система</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@library.ru</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>2025 Библиотека</p>
+        </div>
+    </div>
+</footer>
+</html>

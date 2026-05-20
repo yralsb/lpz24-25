@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация - Библиотека{% endblock %}
+
+{% block content %}
+<div style="max-width: 450px; margin: 50px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; margin-bottom: 25px;">📝 Регистрация</h2>
+    
+    {% if error %}
+    <div style="background: #f8d7da; color: #721c24; padding: 12px; border-radius: 8px; margin-bottom: 20px;">
+        {{ error }}
+    </div>
+    {% endif %}
+    
+    <form method="POST" action="{{ url_for('register') }}">
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Имя пользователя:</label>
+            <input type="text" name="username" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+            <small style="color: #666;">От 3 до 80 символов</small>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Email:</label>
+            <input type="email" name="email" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Телефон:</label>
+            <input type="tel" name="phone" placeholder="+7 (999) 123-45-67" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Тип пользователя:</label>
+            <select name="user_type" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                <option value="user">Покупатель</option>
+                <option value="admin">Администратор</option>
+            </select>
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Пароль:</label>
+            <input type="password" name="password" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+            <small style="color: #666;">Минимум 4 символа</small>
+        </div>
+        
+        <div style="margin-bottom: 25px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Подтверждение пароля:</label>
+            <input type="password" name="confirm_password" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+            <small style="color: #666;">Введите пароль ещё раз</small>
+        </div>
+        
+        <button type="submit" style="width: 100%; padding: 14px; background: #667eea; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;">
+            Зарегистрироваться
+        </button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 20px;">
+        Уже есть аккаунт? <a href="{{ url_for('login') }}" style="color: #667eea;">Войти</a>
+    </p>
+</div>
+
+<script>
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const password = document.querySelector('input[name="password"]').value;
+        const confirm = document.querySelector('input[name="confirm_password"]').value;
+        if (password !== confirm) {
+            e.preventDefault();
+            alert('❌ Пароли не совпадают!');
+        }
+    });
+</script>
+{% endblock %}

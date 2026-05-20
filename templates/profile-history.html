@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека - История выдачи</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Библиотека</div>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="cart.html">Корзина</a></li>
+                        <li><a href="profile.html">Личный кабинет</a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <span class="username">Белоусова Ирина</span>
+                    <span class="user-role">Пользователь</span>
+                    <a href="index.html" class="btn btn-primary btn-logout">Выйти</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="content-container">
+            <!-- Боковая панель личного кабинета -->
+            <aside class="profile-sidebar">
+                <div class="user-avatar">
+                    <div class="avatar-circle">ИБ</div>
+                    <div class="user-name">Белоусова Ирина</div>
+                    <div class="user-email">user@example.com</div>
+                </div>
+                
+                <ul class="profile-menu">
+                    <li class="profile-menu-item">
+                        <a href="profile.html" class="profile-menu-link">
+                            <i class="fas fa-user"></i>
+                            Личная информация
+                        </a>
+                    </li>
+                    <li class="profile-menu-item">
+                        <a href="profile-subscription.html" class="profile-menu-link">
+                            <i class="fas fa-id-card"></i>
+                            Абонемент
+                        </a>
+                    </li>
+                    <li class="profile-menu-item">
+                        <a href="profile-history.html" class="profile-menu-link active">
+                            <i class="fas fa-history"></i>
+                            История выдачи
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="profile-stats">
+                    <h4><i class="fas fa-chart-line"></i> Моя статистика</h4>
+                    <div class="stat-item">
+                        <span class="stat-label">Книг прочитано</span>
+                        <span class="stat-value">42</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Текущие выдачи</span>
+                        <span class="stat-value">3</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Средний рейтинг</span>
+                        <span class="stat-value">4.2</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Активность</span>
+                        <span class="stat-value">Высокая</span>
+                    </div>
+                </div>
+                
+                <!-- Фильтры для истории -->
+                <div class="filter-section">
+                    <h4><i class="fas fa-filter"></i> Фильтры</h4>
+                    <select class="search-input" style="margin-bottom: 15px; width: 100%;">
+                        <option value="">Все статусы</option>
+                        <option value="returned">Возвращенные</option>
+                        <option value="active">На руках</option>
+                        <option value="overdue">Просроченные</option>
+                    </select>
+                    <select class="search-input" style="margin-bottom: 15px; width: 100%;">
+                        <option value="">Все годы</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                    </select>
+                    <input type="text" class="search-input" placeholder="Поиск по названию..." style="width: 100%;">
+                </div>
+            </aside>
+            
+            <!-- Основной контент истории -->
+            <main class="profile-content">
+                <div class="profile-header">
+                    <h2><i class="fas fa-history"></i> История выдачи книг</h2>
+                    <div class="profile-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-download"></i> Экспорт
+                        </button>
+                        <button class="btn btn-admin">
+                            <i class="fas fa-print"></i> Печать
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Общая статистика -->
+                <div class="profile-cards">
+                    <div class="profile-card">
+                        <h3><i class="fas fa-chart-pie"></i> Общая статистика</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; margin-top: 15px;">
+                            <div class="stat-item" style="text-align: center;">
+                                <div class="stat-number" style="font-size: 28px; color: #8d6e63;">42</div>
+                                <div class="stat-label" style="font-size: 13px;">Всего книг</div>
+                            </div>
+                            <div class="stat-item" style="text-align: center;">
+                                <div class="stat-number" style="font-size: 28px; color: #8d6e63;">38</div>
+                                <div class="stat-label" style="font-size: 13px;">Прочитано</div>
+                            </div>
+                            <div class="stat-item" style="text-align: center;">
+                                <div class="stat-number" style="font-size: 28px; color: #8d6e63;">4.2</div>
+                                <div class="stat-label" style="font-size: 13px;">Средний рейтинг</div>
+                            </div>
+                            <div class="stat-item" style="text-align: center;">
+                                <div class="stat-number" style="font-size: 28px; color: #8d6e63;">15 дн.</div>
+                                <div class="stat-label" style="font-size: 13px;">Среднее время</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- История по годам -->
+                <div class="profile-card mt-20">
+                    <h3><i class="fas fa-calendar-alt"></i> История по годам</h3>
+                    
+                    <!-- 2024 год -->
+                    <div class="history-year">
+                        <h4 style="color: #8d6e63; margin: 20px 0 15px 0; font-size: 16px;">
+                            <i class="fas fa-calendar"></i> 2024 год (12 книг)
+                        </h4>
+                        
+                        <div class="history-item">
+                            <div class="history-book">
+                                <div class="history-title">Портрет Дориана Грея</div>
+                                <div class="history-author">Оскар Уайльд</div>
+                            </div>
+                            <div class="history-dates">
+                                <div class="history-date">Выдана: 10.11.2024</div>
+                                <div class="history-date">Возвращена: 10.12.2024</div>
+                            </div>
+                            <div class="history-status">
+                                <span class="subscription-status active">Возвращена</span>
+                                <div class="history-rating">
+                                    ★★★★☆ <span style="color: #8d6e63; font-size: 12px;">4/5</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="history-item">
+                            <div class="history-book">
+                                <div class="history-title">Дюна</div>
+                                <div class="history-author">Фрэнк Герберт</div>
+                            </div>
+                            <div class="history-dates">
+                                <div class="history-date">Выдана: 05.11.2024</div>
+                                <div class="history-date">Возвращена: 05.12.2024</div>
+                            </div>
+                            <div class="history-status">
+                                <span class="subscription-status active">Возвращена</span>
+                                <div class="history-rating">
+                                    ★★★★★ <span style="color: #8d6e63; font-size: 12px;">5/5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2023 год -->
+                    <div class="history-year">
+                        <h4 style="color: #8d6e63; margin: 30px 0 15px 0; font-size: 16px;">
+                            <i class="fas fa-calendar"></i> 2023 год (25 книг)
+                        </h4>
+                        
+                        <div class="history-item">
+                            <div class="history-book">
+                                <div class="history-title">Мастер и Маргарита</div>
+                                <div class="history-author">Михаил Булгаков</div>
+                            </div>
+                            <div class="history-dates">
+                                <div class="history-date">Выдана: 10.11.2023</div>
+                                <div class="history-date">Возвращена: 10.12.2023</div>
+                            </div>
+                            <div class="history-status">
+                                <span class="subscription-status active">Возвращена</span>
+                                <div class="history-rating">
+                                    ★★★★★ <span style="color: #8d6e63; font-size: 12px;">5/5</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="history-item">
+                            <div class="history-book">
+                                <div class="history-title">1984</div>
+                                <div class="history-author">Джордж Оруэлл</div>
+                            </div>
+                            <div class="history-dates">
+                                <div class="history-date">Выдана: 05.11.2023</div>
+                                <div class="history-date">Возвращена: 05.12.2023</div>
+                            </div>
+                            <div class="history-status">
+                                <span class="subscription-status active">Возвращена</span>
+                                <div class="history-rating">
+                                    ★★★★★ <span style="color: #8d6e63; font-size: 12px;">5/5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Пагинация -->
+                <div class="pagination" style="display: flex; justify-content: center; margin-top: 30px; gap: 8px;">
+                    <button class="btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="btn btn-primary">1</button>
+                    <button class="btn">2</button>
+                    <button class="btn">3</button>
+                    <button class="btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </main>
+        </div>
+    </div>
+    <a href="#" class="back-to-top-minimal">
+        ↑
+    </a>
+</body>
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Библиотека</h4>
+                <p>Электронная библиотечная система</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@library.ru</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>2025 Библиотека</p>
+        </div>
+    </div>
+</footer>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека - Личный кабинет</title>
+    <!-- ПОДКЛЮЧЕНИЕ FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Библиотека</div>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="cart.html">Корзина</a></li>
+                        <li><a href="profile.html">Личный кабинет</a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <span class="username">Белоусова Ирина</span>
+                    <span class="user-role">Пользователь</span>
+                    <a href="index.html" class="btn btn-primary btn-logout">Выйти</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="content-container">
+            <!-- Боковая панель профиля -->
+            <aside class="profile-sidebar">
+                <div class="user-avatar">
+                    <div class="avatar-circle">ИБ</div>
+                    <div class="user-name">Белоусова Ирина</div>
+                    <div class="user-email">user@example.com</div>
+                </div>
+                
+                <ul class="profile-menu">
+                    <li class="profile-menu-item">
+                        <!-- АКТИВНЫЙ КЛАСС ДОБАВЛЕН -->
+                        <a href="profile.html" class="profile-menu-link active">
+                            <i class="fas fa-user"></i>
+                            Личная информация
+                        </a>
+                    </li>
+                    <li class="profile-menu-item">
+                        <a href="profile-subscription.html" class="profile-menu-link">
+                            <i class="fas fa-id-card"></i>
+                            Абонемент
+                        </a>
+                    </li>
+                    <li class="profile-menu-item">
+                        <a href="profile-history.html" class="profile-menu-link">
+                            <i class="fas fa-history"></i>
+                            История выдачи
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="profile-stats">
+                    <h4><i class="fas fa-chart-line"></i> Моя статистика</h4>
+                    <div class="stat-item">
+                        <span class="stat-label">Книг прочитано</span>
+                        <span class="stat-value">15</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Текущие выдачи</span>
+                        <span class="stat-value">3</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Просрочки</span>
+                        <span class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Рейтинг</span>
+                        <span class="stat-value">4.8/5</span>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- Основной контент -->
+            <main class="profile-content">
+                <div class="profile-header">
+                    <h3><i class="fas fa-user-circle"></i> Личный кабинет</h3>
+                    <div class="profile-actions">
+                        <a class="btn btn-primary">
+                            <i class="fas fa-edit"></i> Редактировать
+                        </a>
+                        <a class="btn btn-admin">
+                            <i class="fas fa-trash-alt"></i> Удалить аккаунт
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Карточки информации -->
+                <div class="profile-cards">
+                    <div class="profile-card">
+                        <h3><i class="fas fa-user"></i> Личная информация</h3>
+                        <p>
+                            <strong>ФИО:</strong>
+                            Белоусова Ирина Евгеньевна
+                        </p>
+                        <p>
+                            <strong>Email:</strong>
+                            user@example.com
+                        </p>
+                        <p>
+                            <strong>Телефон:</strong>
+                            +7 (995) 981 88 81
+                        </p>
+                        <p>
+                            <strong>Адрес:</strong>
+                            г. Москва, ул. Примерная, д. 1, кв. 25
+                        </p>
+                        <p>
+                            <strong>Дата рождения:</strong>
+                            20.02.2008
+                        </p>
+                    </div>
+                    
+                    <div class="profile-card">
+                        <h3><i class="fas fa-chart-bar"></i> Статистика чтения</h3>
+                        <p>
+                            <strong>Прочитано книг:</strong>
+                            15
+                        </p>
+                        <p>
+                            <strong>Текущие выдачи:</strong>
+                            3
+                        </p>
+                        <p>
+                            <strong>Просрочки:</strong>
+                            0
+                        </p>
+                        <p>
+                            <strong>Дата регистрации:</strong>
+                            15.01.2025
+                        </p>
+                        <p>
+                            <strong>Статус читателя:</strong>
+                            <span class="profile-status active">Активен</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Уведомления -->
+                <div class="profile-notification">
+                    <i class="fas fa-info-circle"></i>
+                    <div class="notification-content">
+                        <h4>Ваш абонемент</h4>
+                        <p>Действует до 15.12.2026. <a href="profile-subscription.html">Подробнее</a></p>
+                    </div>
+                </div>
+                
+                <!-- Быстрые действия -->
+                <div class="profile-form">
+                    <h4><i class="fas fa-bolt"></i> Быстрые действия</h4>
+                    <div class="profile-actions">
+                        <a href="catalog.html" class="btn btn-primary">
+                            <i class="fas fa-book"></i> Найти книгу
+                        </a>
+                        <a href="cart.html" class="btn btn-success">
+                            <i class="fas fa-shopping-cart"></i> Моя корзина
+                        </a>
+                        <a href="profile-history.html" class="btn btn-admin">
+                            <i class="fas fa-history"></i> История выдачи
+                        </a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <a href="#" class="back-to-top-minimal">
+        ↑
+    </a>
+</body>
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Библиотека</h4>
+                <p>Электронная библиотечная система</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@library.ru</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>2025 Библиотека</p>
+        </div>
+    </div>
+</footer>
+</html>

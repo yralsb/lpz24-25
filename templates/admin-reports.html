@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека - Отчеты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Библиотека</div>
+                <nav>
+                    <ul class="nav-menu">
+                        <!-- <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="cart.html">Корзина</a></li>
+                        <li><a href="profile.html">Личный кабинет</a></li> -->
+                        <li><a href="admin.html">Админ-панель</a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <span class="username">Администратор</span>
+                    <span class="user-role admin">Администратор</span>
+                    <a href="index.html" class="btn btn-primary btn-logout">Выйти</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <h2 class="section-title">Админ-панель</h2>
+            <div class="admin-panel">
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <h3>Выдач за месяц</h3>
+                        <div class="stat-value">342</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Новых читателей</h3>
+                        <div class="stat-value">28</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Просрочек</h3>
+                        <div class="stat-value">15</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Оборот</h3>
+                        <div class="stat-value">45,600 ₽</div>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <a href="admin.html" class="tab">Управление книгами</a>
+                    <a href="admin-users.html" class="tab">Управление пользователями</a>
+                    <a href="admin-reports.html" class="tab active">Отчеты</a>
+                </div>
+                
+                <div class="tab-content active">
+                    <div class="admin-header">
+                        <h3>Статистика и отчеты</h3>
+                        <div class="admin-controls">
+                            <select class="filter-select">
+                                <option>Ноябрь 2025</option>
+                                <option>Октябрь 2025</option>
+                                <option>Сентябрь 2025</option>
+                            </select>
+                            <button class="btn btn-primary">Экспорт в Excel</button>
+                            <button class="btn btn-success">Сформировать отчет</button>
+                        </div>
+                    </div>
+
+                    <div class="profile-info">
+                        <div class="profile-card">
+                            <h3>Популярные книги</h3>
+                            <div class="stats-list">
+                                <div class="stat-row">
+                                    <span>1. Портрет Дориана Грея</span>
+                                    <strong>42 выдачи</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>2. Дюна</span>
+                                    <strong>35 выдач</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>3. Война и мир</span>
+                                    <strong>28 выдач</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>4. Sapiens</span>
+                                    <strong>25 выдач</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>5. Краткая история времени</span>
+                                    <strong>22 выдачи</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-card">
+                            <h3>Активные читатели</h3>
+                            <div class="stats-list">
+                                <div class="stat-row">
+                                    <span>1. Белоусова Ирина</span>
+                                    <strong>15 книг</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>2. Мария Сидорова</span>
+                                    <strong>12 книг</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>3. Петр Петров</span>
+                                    <strong>10 книг</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>4. Анна Козлова</span>
+                                    <strong>8 книг</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>5. Сергей Николаев</span>
+                                    <strong>7 книг</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-card mt-20">
+                        <h3>Статистика по месяцам</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Месяц</th>
+                                    <th>Выдач книг</th>
+                                    <th>Новых пользователей</th>
+                                    <th>Просрочек</th>
+                                    <th>Доход</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Ноябрь 2025</td>
+                                    <td>342</td>
+                                    <td>28</td>
+                                    <td>15</td>
+                                    <td>45,600 ₽</td>
+                                </tr>
+                                <tr>
+                                    <td>Октябрь 2025</td>
+                                    <td>298</td>
+                                    <td>22</td>
+                                    <td>12</td>
+                                    <td>39,800 ₽</td>
+                                </tr>
+                                <tr>
+                                    <td>Сентябрь 2025</td>
+                                    <td>315</td>
+                                    <td>25</td>
+                                    <td>18</td>
+                                    <td>42,100 ₽</td>
+                                </tr>
+                                <tr>
+                                    <td>Август 2025</td>
+                                    <td>276</td>
+                                    <td>19</td>
+                                    <td>14</td>
+                                    <td>36,800 ₽</td>
+                                </tr>
+                                <tr>
+                                    <td>Июль 2025</td>
+                                    <td>289</td>
+                                    <td>21</td>
+                                    <td>16</td>
+                                    <td>38,500 ₽</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="profile-info mt-20">
+                        <div class="profile-card">
+                            <h3>Жанровая статистика</h3>
+                            <div class="stats-list">
+                                <div class="stat-row">
+                                    <span>Художественная литература</span>
+                                    <strong>58%</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Научная литература</span>
+                                    <strong>22%</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>История</span>
+                                    <strong>12%</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Технологии</span>
+                                    <strong>8%</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-card">
+                            <h3>Показатели эффективности</h3>
+                            <div class="stats-list">
+                                <div class="stat-row">
+                                    <span>Среднее время чтения</span>
+                                    <strong>14 дней</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Коэффициент возврата</span>
+                                    <strong>94%</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Популярность новых книг</span>
+                                    <strong>78%</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Удовлетворенность</span>
+                                    <strong>4.7/5</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
